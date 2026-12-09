@@ -33,6 +33,7 @@ public class ReservationExpiryJob {
     private final OrderRepository orderRepository;
     private final FoodItemRepository foodItemRepository;
     private final Clock clock;
+    private final ReturnService returnService;
 
     @Scheduled(fixedDelayString = "${foodrescue.expiry-job-delay-ms:60000}")
     @Transactional
@@ -47,6 +48,7 @@ public class ReservationExpiryJob {
             FoodItem item = foodItemRepository.findByIdForUpdate(order.getFoodItem().getId()).orElse(null);
             if (item != null && item.isNotExpired(now)) {
                 item.returnStock(order.getType(), order.getQuantity());
+                returnService.cameBack(order, item, com.foodrescue.domain.ReturnedUnit.Reason.NOT_COLLECTED);
             }
         }
 

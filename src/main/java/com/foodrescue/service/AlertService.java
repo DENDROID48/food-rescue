@@ -191,6 +191,30 @@ public class AlertService {
         return deliverEach(store, subject, NotificationKind.FAVOURITE, messages);
     }
 
+    /**
+     * Food from a cancelled or uncollected reservation is reservable again: tell customers who
+     * favourite the product or follow the shop (and asked for favourite alerts). The usual limits
+     * apply, including one alert per shop every two hours.
+     *
+     * @param except the customer whose reservation it was
+     */
+    @Transactional
+    public int alertBackInStock(FoodItem item, Long except) {
+        Store store = item.getStore();
+        Set<Long> fans = new HashSet<>(favouriteStoreRepository.followersOf(store.getId()));
+        if (item.getTemplate() != null) {
+            favouriteProductRepository.followersOf(List.of(item.getTemplate().getId())).forEach(r -> fans.add((Long) r[0]));
+        }
+        fans.remove(except);
+        Set<Long> recipients = wantFavouriteAlerts(fans);
+        if (recipients.isEmpty()) return 0;
+        String until = LocalTime.ofInstant(item.getExpiresAt(), store.zone()).format(HHMM);
+        Message message = new Message("Back in stock at " + store.getName(),
+                item.getName() + " is available again for " + item.getDiscountedPrice().toPlainString() + " lei · until " + until);
+        return deliver(store, item, NotificationKind.FAVOURITE, recipients.stream()
+                .collect(Collectors.toMap(Function.identity(), id -> message)));
+    }
+
     /** The customers among these who asked for favourite alerts. */
     private Set<Long> wantFavouriteAlerts(Set<Long> userIds) {
         if (userIds.isEmpty()) return Set.of();

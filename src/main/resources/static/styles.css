@@ -1099,3 +1099,15 @@ html.i18n-pending body { visibility: hidden; }
 .standing-note.is-limited { background: #fdeee9; border-color: #f3c9bd; }
 .standing-note.is-limited .notice-icon { color: var(--tomato); }
 .row-text span span { display: inline; }
+
+/* Store owner: food that came back */
+.returns-hint { margin-bottom: var(--s-2); }
+.return-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-3); align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+.return-row:last-child { border-bottom: 0; }
+.return-row.is-open { background: var(--sun-100); margin: 0 calc(var(--s-3) * -1); padding: 12px var(--s-3); border-radius: var(--r-md); border-bottom: 0; margin-bottom: 6px; }
+.return-actions { display: flex; gap: var(--s-2); flex-wrap: wrap; justify-content: flex-end; }
+.owner-push { display: flex; gap: var(--s-3); align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line-soft); }
+@media (max-width: 720px) {
+  .return-row { grid-template-columns: 1fr; }
+  .return-actions { justify-content: flex-start; }
+}

@@ -1074,3 +1074,35 @@
 1094|Die Person wird überall abgemeldet und kann sich nicht mehr anmelden. Offene Reservierungen werden storniert und das Essen geht wieder in den Verkauf. Du kannst sie jederzeit entsperren.
 1095|Konto gesperrt.
 1096|Konto entsperrt. Die Person kann sich wieder anmelden.
+1097|Reservierung storniert bei {x}
+1098|Nicht abgeholt bei {x}
+1099|{x}: zurück ins Regal
+1100|{x} ist wieder in der App
+1101|{x} ist wieder in der App. Dort lassen oder im Laden verkaufen?
+1102|Wieder verfügbar bei {x}
+1103|{x} ist wieder für {x} Lei verfügbar · bis {x}
+1104|Das wurde bereits entschieden
+1105|Dieses Angebot ist bereits beendet
+1106|Zurückgekommen
+1107|Aus stornierten oder nicht abgeholten Reservierungen der letzten 24 Stunden. Wenn du es zurückgelegt hast, entscheide jetzt, wohin es geht.
+1108|Erhalte auf diesem Gerät eine Benachrichtigung, wenn eine Reservierung storniert oder nicht abgeholt wird.
+1109|Wenn eine Reservierung storniert oder nicht abgeholt wird
+1110|Jedes Mal fragen
+1111|Das Essen in der App lassen
+1112|Aus der App nehmen, um es im Laden zu verkaufen
+1113|Du wirst in jedem Fall benachrichtigt. Bis du dich entscheidest, bleibt das Essen in der App reservierbar.
+1114|{x} geht für andere wieder in den Verkauf. Das lässt sich nicht rückgängig machen. Die Abholung endet in weniger als {n} Minuten, daher zählt eine Stornierung jetzt als verpasste Abholung.
+1115|Storniert {x}
+1116|Nicht abgeholt {x}
+1117|In der App lassen
+1118|Im Laden verkaufen
+1119|Zurück ins Regal: {n} (der Rest wurde wieder reserviert)
+1120|Zurück ins Regal
+1121|In der App gelassen
+1122|Angebot beendet
+1123|{x} ist zurück: Eine Reservierung wurde storniert.
+1124|{x} ist zurück: Es wurde nicht abgeholt.
+1125|Es bleibt in der App.
+1126|{n} aus der App genommen; der Rest wurde inzwischen wieder reserviert.
+1127|Aus der App genommen. Stell es zurück ins Regal.
+1128|Dieser Browser kann keine Benachrichtigungen anzeigen. Lass diese Seite offen, um zu sehen, was zurückkommt.

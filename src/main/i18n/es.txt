@@ -1074,3 +1074,35 @@
 1094|Se cierra su sesión en todas partes y ya no puede iniciar sesión. Sus reservas abiertas se cancelan y la comida vuelve a la venta. Puedes desbloquearla cuando quieras.
 1095|Cuenta bloqueada.
 1096|Cuenta desbloqueada. Ya puede volver a iniciar sesión.
+1097|Reserva cancelada en {x}
+1098|No recogido en {x}
+1099|{x}: vuelve a ponerlo en la estantería
+1100|{x} vuelve a estar en la app
+1101|{x} vuelve a estar en la app. ¿Lo dejas ahí o lo vendes en la tienda?
+1102|De nuevo disponible en {x}
+1103|{x} vuelve a estar disponible por {x} lei · hasta las {x}
+1104|Esto ya se decidió
+1105|Esta oferta ya ha terminado
+1106|Ha vuelto
+1107|De reservas canceladas o no recogidas en las últimas 24 horas. Si lo habías apartado, elige ahora adónde va.
+1108|Recibe un aviso en este dispositivo cuando una reserva se cancele o no se recoja.
+1109|Cuando una reserva se cancela o no se recoge
+1110|Preguntarme cada vez
+1111|Dejar la comida en la app
+1112|Quitarla de la app para venderla en la tienda
+1113|Te avisamos en cualquier caso. Hasta que elijas, la comida sigue reservable en la app.
+1114|{x} vuelve a la venta para otras personas. No se puede deshacer. La recogida termina en menos de {n} minutos, así que cancelar ahora cuenta como una recogida no realizada.
+1115|Cancelada {x}
+1116|No recogida {x}
+1117|Dejar en la app
+1118|Vender en la tienda
+1119|De vuelta a la estantería: {n} (el resto se reservó de nuevo)
+1120|De vuelta a la estantería
+1121|Sigue en la app
+1122|La oferta terminó
+1123|{x} ha vuelto: se ha cancelado una reserva.
+1124|{x} ha vuelto: no se recogió.
+1125|Se queda en la app.
+1126|{n} retiradas de la app; el resto se reservó de nuevo mientras tanto.
+1127|Retirado de la app. Vuelve a ponerlo en la estantería.
+1128|Este navegador no puede mostrar notificaciones. Deja esta página abierta para ver lo que vuelve.

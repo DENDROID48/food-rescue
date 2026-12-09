@@ -1074,3 +1074,35 @@
 1094|A sessão termina em todo o lado e deixa de poder entrar. As reservas abertas são canceladas e a comida volta a estar à venda. Pode desbloquear a qualquer momento.
 1095|Conta bloqueada.
 1096|Conta desbloqueada. Pode voltar a iniciar sessão.
+1097|Reserva cancelada em {x}
+1098|Não levantado em {x}
+1099|{x}: volte a pô-lo na prateleira
+1100|{x} está de novo na aplicação
+1101|{x} está de novo na aplicação. Deixá-lo lá ou vendê-lo na loja?
+1102|De novo disponível em {x}
+1103|{x} está de novo disponível por {x} lei · até às {x}
+1104|Isto já foi decidido
+1105|Esta oferta já terminou
+1106|Voltaram
+1107|De reservas canceladas ou não levantadas nas últimas 24 horas. Se o tinha posto de parte, escolha agora para onde vai.
+1108|Receba uma notificação neste dispositivo quando uma reserva for cancelada ou não levantada.
+1109|Quando uma reserva é cancelada ou não levantada
+1110|Perguntar-me sempre
+1111|Deixar a comida na aplicação
+1112|Retirá-la da aplicação para vender na loja
+1113|É avisado em qualquer caso. Até escolher, a comida continua reservável na aplicação.
+1114|{x} volta a estar à venda para outras pessoas. Não é possível anular. O levantamento termina dentro de menos de {n} minutos, por isso cancelar agora conta como levantamento falhado.
+1115|Cancelada {x}
+1116|Não levantada {x}
+1117|Deixar na aplicação
+1118|Vender na loja
+1119|De volta à prateleira: {n} (o resto foi reservado de novo)
+1120|De volta à prateleira
+1121|Deixado na aplicação
+1122|A oferta terminou
+1123|{x} voltou: uma reserva foi cancelada.
+1124|{x} voltou: não foi levantado.
+1125|Fica na aplicação.
+1126|{n} retiradas da aplicação; o resto foi reservado entretanto.
+1127|Retirado da aplicação. Volte a pô-lo na prateleira.
+1128|Este navegador não consegue mostrar notificações. Mantenha esta página aberta para ver o que volta.

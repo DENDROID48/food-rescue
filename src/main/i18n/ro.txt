@@ -1074,3 +1074,35 @@
 1094|Este deconectat peste tot și nu se mai poate autentifica. Rezervările deschise sunt anulate, iar mâncarea revine la vânzare. Îl poți debloca oricând.
 1095|Contul a fost blocat.
 1096|Contul a fost deblocat. Se poate autentifica din nou.
+1097|Rezervare anulată la {x}
+1098|Neridicat la {x}
+1099|{x}: pune-l înapoi pe raft
+1100|{x} e din nou în aplicație
+1101|{x} e din nou în aplicație. Îl lași acolo sau îl vinzi în magazin?
+1102|Din nou disponibil la {x}
+1103|{x} e din nou disponibil la {x} lei · până la {x}
+1104|Asta a fost deja decis
+1105|Această ofertă s-a încheiat deja
+1106|Revenite
+1107|Din rezervări anulate sau neridicate în ultimele 24 de ore. Dacă l-ai pus deoparte, alege acum unde merge.
+1108|Primește o notificare pe acest dispozitiv când o rezervare e anulată sau neridicată.
+1109|Când o rezervare e anulată sau neridicată
+1110|Întreabă-mă de fiecare dată
+1111|Las mâncarea în aplicație
+1112|Scoate-o din aplicație, ca s-o vând în magazin
+1113|Ești anunțat oricum. Până alegi, mâncarea rămâne rezervabilă în aplicație.
+1114|{x} revine la vânzare pentru alții. Nu se poate anula. Ridicarea se termină în mai puțin de {n} minute, așa că anularea acum contează ca ridicare ratată.
+1115|Anulată {x}
+1116|Neridicată {x}
+1117|Lasă în aplicație
+1118|Vinde în magazin
+1119|Înapoi pe raft: {n} (restul a fost rezervat din nou)
+1120|Înapoi pe raft
+1121|Rămas în aplicație
+1122|Oferta s-a încheiat
+1123|{x} a revenit: o rezervare a fost anulată.
+1124|{x} a revenit: nu a fost ridicat.
+1125|Rămâne în aplicație.
+1126|{n} scoase din aplicație; restul a fost rezervat din nou între timp.
+1127|Scos din aplicație. Pune-l înapoi pe raft.
+1128|Acest browser nu poate afișa notificări. Ține pagina deschisă ca să vezi ce revine.

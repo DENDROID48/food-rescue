@@ -8,7 +8,8 @@ const path = require('path');
 const zlib = require('zlib');
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
-const BASE = 'http://localhost:8080/';
+// The app under test; BASE_URL lets the tests use a copy on another port (see README).
+const BASE = process.env.BASE_URL || 'http://localhost:8080/';
 
 /** Like page.waitForFunction, which the page's security policy blocks (it needs eval). */
 async function waitFn(page, fn, arg, { timeout = 15000 } = {}) {

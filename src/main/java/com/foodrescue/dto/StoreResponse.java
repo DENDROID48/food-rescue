@@ -10,7 +10,8 @@ public record StoreResponse(
         double latitude,
         double longitude,
         boolean active,
-        String timeZone) {
+        String timeZone,
+        com.foodrescue.domain.ReturnPolicy returnedUnits) {
 
     public static StoreResponse from(Store store) {
         return new StoreResponse(
@@ -20,6 +21,7 @@ public record StoreResponse(
                 store.getLatitude(),
                 store.getLongitude(),
                 store.isActive(),
-                store.getTimeZone());
+                store.getTimeZone(),
+                store.getReturnedUnits());
     }
 }

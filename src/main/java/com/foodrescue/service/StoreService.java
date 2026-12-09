@@ -59,6 +59,7 @@ public class StoreService {
         store.setOwner(owner);
         applyStore(store, request);
         store.setTimeZone(request.timeZone() == null ? Store.DEFAULT_TIME_ZONE : checkZone(request.timeZone()));
+        if (request.returnedUnits() != null) store.setReturnedUnits(request.returnedUnits());
 
         Store saved = storeRepository.save(store);
         log.info("User {} registered store {}", ownerId, saved.getId());
@@ -78,6 +79,7 @@ public class StoreService {
         if (request.timeZone() != null) {
             store.setTimeZone(checkZone(request.timeZone()));
         }
+        if (request.returnedUnits() != null) store.setReturnedUnits(request.returnedUnits());
         log.info("User {} updated store {}", ownerId, storeId);
         return StoreResponse.from(store);
     }

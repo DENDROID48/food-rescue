@@ -33,6 +33,20 @@ public class StoreController {
     private final StoreService storeService;
     private final OrderService orderService;
     private final FoodItemPhotoService photoService;
+    private final com.foodrescue.service.ReturnService returnService;
+
+    /** GET /api/v1/stores/{storeId}/returns   food that came back from cancelled or uncollected reservations (24 h). */
+    @GetMapping("/{storeId}/returns")
+    public java.util.List<com.foodrescue.dto.ReturnedUnitResponse> returns(@CurrentUser Long ownerId, @PathVariable Long storeId) {
+        return returnService.recent(ownerId, storeId);
+    }
+
+    /** POST /api/v1/stores/{storeId}/returns/{id}/decision   body: {"decision": "SHOP"} or {"decision": "APP"} */
+    @PostMapping("/{storeId}/returns/{id}/decision")
+    public com.foodrescue.dto.ReturnedUnitResponse decide(@CurrentUser Long ownerId, @PathVariable Long storeId, @PathVariable Long id,
+                                                         @Valid @RequestBody com.foodrescue.dto.ReturnDecisionRequest request) {
+        return returnService.decide(ownerId, storeId, id, request.decision());
+    }
 
     /** POST /api/v1/stores   body: {"name": "...", "address": "...", "latitude": 45.75, "longitude": 21.22} */
     @PostMapping

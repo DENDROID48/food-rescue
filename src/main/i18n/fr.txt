@@ -1074,3 +1074,35 @@
 1094|La personne est déconnectée partout et ne peut plus se connecter. Ses réservations en cours sont annulées et les produits sont remis en vente. Vous pouvez la débloquer à tout moment.
 1095|Compte bloqué.
 1096|Compte débloqué. La personne peut se reconnecter.
+1097|Réservation annulée chez {x}
+1098|Non récupéré chez {x}
+1099|{x} : remettez-le en rayon
+1100|{x} est de nouveau dans l'appli
+1101|{x} est de nouveau dans l'appli. Le laisser ou le vendre en magasin ?
+1102|De nouveau disponible chez {x}
+1103|{x} est de nouveau disponible à {x} lei · jusqu'à {x}
+1104|C'est déjà décidé
+1105|Cette offre est déjà terminée
+1106|Revenus
+1107|De réservations annulées ou non récupérées ces dernières 24 heures. Si vous l'aviez mis de côté, choisissez maintenant où il va.
+1108|Recevez une notification sur cet appareil quand une réservation est annulée ou non récupérée.
+1109|Quand une réservation est annulée ou non récupérée
+1110|Me demander à chaque fois
+1111|Laisser les produits dans l'appli
+1112|La retirer de l'appli pour la vendre en magasin
+1113|Vous êtes prévenu dans tous les cas. Tant que vous n'avez pas choisi, les produits restent réservables dans l'appli.
+1114|{x} est remis en vente pour d'autres personnes. C'est irréversible. Le retrait se termine dans moins de {n} minutes : annuler maintenant compte comme un retrait manqué.
+1115|Annulée {x}
+1116|Non récupérée {x}
+1117|Laisser dans l'appli
+1118|Vendre en magasin
+1119|Remis en rayon : {n} (le reste a été réservé à nouveau)
+1120|Remis en rayon
+1121|Laissé dans l'appli
+1122|Offre terminée
+1123|{x} est revenu : une réservation a été annulée.
+1124|{x} est revenu : il n'a pas été récupéré.
+1125|Il reste dans l'appli.
+1126|{n} retirés de l'appli ; le reste a été réservé entre-temps.
+1127|Retiré de l'appli. Remettez-le en rayon.
+1128|Ce navigateur ne peut pas afficher de notifications. Gardez cette page ouverte pour voir ce qui revient.

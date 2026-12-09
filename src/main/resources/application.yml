@@ -46,6 +46,9 @@ foodrescue:
     limit-at: 3
     # From this many: no new reservations or free claims until the count drops below it.
     pause-at: 5
+    # Cancelling less than this many minutes before pickup ends counts as a missed pickup
+    # (too late for anyone else to come for the food). 0 turns it off.
+    late-cancel-minutes: 30
 
   # Streaks, achievements and the community challenge, bound to GamificationProperties.
   gamification:

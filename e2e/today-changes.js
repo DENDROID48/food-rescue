@@ -3,7 +3,8 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const UPLOADS = process.argv[2] || path.join(__dirname, '..', 'uploads');
 const OUT = process.argv[3] || path.join(__dirname, 'screenshots');
-const BASE = 'http://localhost:8080/';
+// The app under test; BASE_URL lets the tests use a copy on another port (see README).
+const BASE = process.env.BASE_URL || 'http://localhost:8080/';
 
 /** Like page.waitForFunction, which the page's security policy blocks (it needs eval). */
 async function waitFn(page, fn, arg, { timeout = 15000 } = {}) {

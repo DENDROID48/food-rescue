@@ -64,6 +64,13 @@ public class Order implements Expirable {
     /** When the store handed the food over; null until then (and for orders collected before this was recorded). */
     private Instant pickedUpAt;
 
+    /** When the customer cancelled; cancelling just before pickup ends counts as a missed pickup. */
+    private Instant cancelledAt;
+
+    /** Cancelled so close to the end of pickup that nobody else could come for it: counts as a missed pickup. */
+    @Column(nullable = false)
+    private boolean lateCancel;
+
     /** When the pickup reminder was sent; null until then. Set once, so it is never sent twice. */
     private Instant reminderSentAt;
 

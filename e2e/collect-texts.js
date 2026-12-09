@@ -3,7 +3,8 @@
 // Not a test. Usage: node collect-texts.js out.json  (app running with fresh dev data)
 const { chromium } = require('playwright');
 const fs = require('fs');
-const BASE = 'http://localhost:8080/';
+// The app under test; BASE_URL lets the tests use a copy on another port (see README).
+const BASE = process.env.BASE_URL || 'http://localhost:8080/';
 const ATTRS = ['placeholder', 'aria-label', 'title', 'alt', 'data-label', 'data-pattern-message', 'data-required-message'];
 const seen = new Set();
 const LANG = process.env.LANG_UI || 'en'; // collect with the interface in this language

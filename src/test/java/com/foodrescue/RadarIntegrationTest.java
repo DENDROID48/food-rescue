@@ -381,7 +381,8 @@ class RadarIntegrationTest {
                 "keys", Map.of("p256dh", p256dh, "auth", auth))).andExpect(status().isBadRequest());
         call(post("/api/v1/me/push-subscriptions"), customer, Map.of("endpoint", endpoint,
                 "keys", Map.of("p256dh", "short", "auth", auth))).andExpect(status().isBadRequest());
-        call(post("/api/v1/me/push-subscriptions"), owner, subscription).andExpect(status().isForbidden());
+        // Shop owners can turn notifications on too (they hear about cancelled reservations).
+        call(post("/api/v1/me/push-subscriptions"), owner, subscription).andExpect(status().isNoContent());
 
         // The same browser signing in as someone else moves the subscription to them.
         String other = register("CONSUMER");

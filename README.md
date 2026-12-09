@@ -24,7 +24,7 @@ OpenStreetMap; without them, food search still works as a list.
 
 ```bash
 mvn spring-boot:run      # http://localhost:8080, in-memory database with demo data
-mvn test                 # 181 unit and integration tests
+mvn test                 # 187 unit and integration tests
 ```
 
 Browser tests that drive the real page are in [`e2e/`](e2e/README.md).
@@ -234,8 +234,19 @@ over a rolling 30 days:
 - 3 or more: one open reservation at a time.
 - 5 or more: no new reservations or free claims until enough of them are older than 30 days.
 
-The limits lift by themselves, and the page says until when. The numbers are in `application.yml`
-under `foodrescue.no-shows`. The demo account `late@example.com` has three missed pickups.
+Cancelling less than 30 minutes before pickup ends also counts as a missed pickup (too late for
+anyone else to come), and the cancel dialog says so first. The limits lift by themselves, and the
+page says until when. The numbers are in `application.yml` under `foodrescue.no-shows`. The demo
+account `late@example.com` has three missed pickups.
+
+**Food that comes back.** Staff may have set reserved food aside, so when a reservation is
+cancelled or not collected the shop is told at once: a "Came back" list on the Today dashboard
+(checked every minute, with a toast) and a push notification on devices where the owner turned
+them on. Each entry offers **Keep in the app** or **Sell in the shop** (takes it off the app; fewer
+units if someone reserved some again meanwhile). In the store details the shop can instead always
+keep it in the app or always take it off. Food that stays in the app is announced as "Back in
+stock" to customers who favourite the product or follow the shop (not to whoever cancelled), within
+the usual alert limits.
 
 Administrators can find anyone under **People** on the Admin page (with their missed pickups) and
 block an account, with an optional note other administrators can read. A blocked person is signed
@@ -391,6 +402,8 @@ Errors are JSON in the RFC 7807 format, for example `{"status": 409, "detail": "
 | `POST /api/v1/admin/users/{userId}/block` | admin | `{"reason"}` (optional note for admins): ends their logins, cancels open reservations, suspends their stores |
 | `POST /api/v1/admin/users/{userId}/unblock` | admin | Lets them sign in again (stores stay suspended until reactivated) |
 | `GET /api/v1/orders/standing` | consumer | Missed pickups in the last 30 days and the limit they bring, if any |
+| `GET /api/v1/stores/{storeId}/returns` | store owner | Food that came back from cancelled or uncollected reservations (24 h) |
+| `POST /api/v1/stores/{storeId}/returns/{id}/decision` | store owner | `{"decision": "SHOP"}` takes it off the app, `"APP"` keeps it |
 
 ## Code layout
 

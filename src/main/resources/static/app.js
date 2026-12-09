@@ -16,6 +16,7 @@ const STORE_KEY = 'foodrescue.store'; // + owner id: the store they last looked 
 const DEFAULT_LOCATION = { lat: 45.7537, lng: 21.2257, label: 'Timișoara center' };
 /** foodrescue.max-quantity-per-reservation, loaded from GET /settings at start-up. The server enforces it. */
 let maxPerReservation = 5;
+let lateCancelMinutes = 30; // from /settings: cancelling later than this counts as a missed pickup
 /** Mirrors FoodItemPhotoService.MAX_BYTES, so people learn about a too-large photo before uploading. */
 const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
 const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -528,7 +529,7 @@ async function signIn(auth) {
 
 async function signOut() {
   // A shared phone or computer must not keep receiving the previous person's alerts.
-  if (me?.role === 'CONSUMER') await Promise.race([releasePush(), new Promise((r) => setTimeout(r, 1500))]);
+  if (me && me.role !== 'ADMIN') await Promise.race([releasePush(), new Promise((r) => setTimeout(r, 1500))]);
   token = null; me = null; currentStoreId = null; myOrders = []; historyShown = HISTORY_PAGE; nearbyItems = [];
   radar = null; favStores = new Set(); favProducts = new Set(); radarProfile = null;
   $('#forYou').hidden = true;
@@ -575,7 +576,7 @@ async function startSession() {
       .finally(() => { if (me?.role === 'CONSUMER') renderEligibility(); });
     openLinkedAlert();
   }
-  if (me.role === 'STORE_OWNER') loadStores();
+  if (me.role === 'STORE_OWNER') { loadStores(); syncPush(); returnsSeen = null; }
   if (me.role === 'ADMIN') { loadAdmin(); loadPeople(''); }
 }
 
@@ -1408,6 +1409,12 @@ async function syncPush() {
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('message', (e) => {
+    if (me?.role === 'STORE_OWNER') {
+      if (e.data?.type === 'alert-received') refreshReturns();
+      else if (e.data?.type === 'open-url') { showView('store'); setStoreTab('today'); refreshReturns(); }
+      else if (e.data?.type === 'resubscribe') syncPush();
+      return;
+    }
     if (me?.role !== 'CONSUMER') return;
     if (e.data?.type === 'alert-received') pollInbox();
     else if (e.data?.type === 'open-url') openLinkedAlert(e.data.url);
@@ -1713,7 +1720,9 @@ async function cancelOrder(orderId) {
   const o = myOrders.find((x) => x.orderId === orderId);
   const ok = await confirmDialog({
     title: 'Cancel this reservation?',
-    body: `${o ? `${o.foodItemName} × ${o.quantity}` : 'The food'} goes back on sale for other people. This can't be undone.`,
+    body: `${o ? `${o.foodItemName} × ${o.quantity}` : 'The food'} goes back on sale for other people. This can't be undone.`
+      + (o && lateCancelMinutes && minutesUntil(o.pickupDeadline) < lateCancelMinutes
+        ? ` Pickup ends in less than ${lateCancelMinutes} minutes, so cancelling now counts as a missed pickup.` : ''),
     confirmLabel: 'Cancel reservation', cancelLabel: 'Keep it', danger: true,
   });
   if (!ok) return;
@@ -1795,20 +1804,105 @@ async function loadStoreDetails() {
   renderStoreHead();
   if (!today) $('#todayOffers').innerHTML = '<div class="skeleton" style="height:84px"></div><div class="skeleton" style="height:84px"></div>';
   try {
-    [storeOrders, today] = await Promise.all([
+    [storeOrders, today, storeReturns] = await Promise.all([
       api(`/stores/${currentStoreId}/orders?status=RESERVED`),
       api(`/stores/${currentStoreId}/today`),
+      api(`/stores/${currentStoreId}/returns`).catch(() => []),
     ]);
   } catch (e) { fail(e); return; }
   storeTz = today.timeZone;
+  if (!returnsSeen) returnsSeen = new Set(storeReturns.map((r) => r.id));
   storeItems = today.offers;
   storeTemplates = today.templates;
   renderStoreAlerts();
   renderStoreStats();
   renderStoreOrders();
+  renderReturns();
+  renderOwnerPush();
   renderTodayOffers();
   renderTemplates();
   renderReminder();
+}
+
+// ---------- store owner: food that came back ----------
+
+let storeReturns = [];
+let returnsSeen = null; // ids already shown, so only new ones raise a toast
+
+function renderReturns() {
+  const open = storeReturns.filter((r) => r.decidable).length;
+  $('#returnsBlock').hidden = !storeReturns.length;
+  $('#returnsCount').textContent = open || storeReturns.length;
+  $('#storeReturns').innerHTML = storeReturns.map((r) => {
+    const why = r.reason === 'CANCELLED' ? `Cancelled ${storeClock(r.createdAt)}` : `Not collected ${storeClock(r.createdAt)}`;
+    let status;
+    if (r.decidable) {
+      status = `<div class="return-actions">
+        <button class="btn btn-sm" type="button" data-return-decide="${r.id}" data-where="APP">Keep in the app</button>
+        <button class="btn btn-sm btn-primary" type="button" data-return-decide="${r.id}" data-where="SHOP">Sell in the shop</button></div>`;
+    } else if (r.decision === 'SHOP') {
+      status = `<span class="badge badge-grey">${r.removed < r.quantity ? `Back to the shelf: ${r.removed} (the rest was reserved again)` : 'Back to the shelf'}</span>`;
+    } else if (r.decision === 'APP') {
+      status = '<span class="badge">Kept in the app</span>';
+    } else {
+      status = '<span class="badge badge-grey">Offer ended</span>';
+    }
+    return `<div class="return-row${r.decidable ? ' is-open' : ''}">
+      <div><strong><span translate="no">${esc(r.itemName)}</span> × ${r.quantity}</strong> ${r.free ? '<span class="badge badge-sun plain">Free</span>' : ''}
+        <p class="order-meta">${why}</p></div>${status}</div>`;
+  }).join('');
+}
+
+/** Checks for food that came back since the dashboard loaded; new ones are announced with a toast. */
+async function refreshReturns() {
+  if (!currentStoreId) return;
+  try { storeReturns = await api(`/stores/${currentStoreId}/returns`); } catch { return; }
+  const fresh = returnsSeen ? storeReturns.filter((r) => !returnsSeen.has(r.id)) : [];
+  returnsSeen = new Set(storeReturns.map((r) => r.id));
+  renderReturns();
+  for (const r of fresh) {
+    toast(r.reason === 'CANCELLED' ? `${r.quantity} × ${r.itemName} came back: a reservation was cancelled.`
+      : `${r.quantity} × ${r.itemName} came back: it was not collected.`);
+  }
+  if (fresh.length) loadStoreDetails();
+}
+
+async function decideReturn(button) {
+  const id = Number(button.dataset.returnDecide), where = button.dataset.where;
+  await withLoading(button, async () => {
+    try {
+      const r = await api(`/stores/${currentStoreId}/returns/${id}/decision`, { method: 'POST', body: { decision: where } });
+      toast(where === 'APP' ? 'It stays in the app.'
+        : r.removed < r.quantity ? `${r.removed} taken off the app; the rest was reserved again meanwhile.` : 'Taken off the app. Put it back on the shelf.');
+      loadStoreDetails();
+    } catch (e) { fail(e); loadStoreDetails(); }
+  });
+}
+
+/** Shop owners get push messages about cancellations too, on devices where they turn them on. */
+async function renderOwnerPush() {
+  let on = false;
+  if (pushSupported() && Notification.permission === 'granted') {
+    try { on = !!(await currentPushSubscription()); } catch { on = false; }
+  }
+  $('#ownerPushEnable').hidden = on || (pushSupported() && Notification.permission === 'denied');
+  $('#ownerPushStatus').textContent = on ? 'Notifications are on for this device.'
+    : !pushSupported() ? (isAppleMobile() ? 'On iPhone and iPad, add Food Rescue to your Home Screen first (Share → Add to Home Screen).'
+      : 'This browser can’t show notifications. Keep this page open to see what comes back.')
+      : Notification.permission === 'denied' ? 'Notifications are blocked for this site in your browser settings.'
+        : 'Get a notification on this device when a reservation is cancelled or not collected.';
+}
+
+async function enableOwnerPush(button) {
+  if (!pushSupported()) { renderOwnerPush(); return; }
+  if (await Notification.requestPermission() !== 'granted') { renderOwnerPush(); return; }
+  await withLoading(button, async () => {
+    try {
+      await subscribePush();
+      toast('Notifications are on for this device.');
+    } catch (e) { fail(e); }
+    renderOwnerPush();
+  });
 }
 
 /** Figures computed by the server from today's offers and orders. */
@@ -1924,6 +2018,7 @@ function openStoreForm(store) {
   $('#storeMapHint').hidden = true;
   storePinMoved = false;
   if (store) { f.name.value = store.name; f.address.value = store.address; }
+  f.returnedUnits.value = store?.returnedUnits || 'ASK';
   openDialog($('#storeDialog'));
   if (store) placeStorePin(store.latitude, store.longitude);
 }
@@ -1975,7 +2070,7 @@ async function saveStore(event) {
   const f = event.target;
   setAlert('#storeAlert', '');
   if (!validateForm(f)) return;
-  const body = { name: f.name.value.trim(), address: f.address.value.trim() };
+  const body = { name: f.name.value.trim(), address: f.address.value.trim(), returnedUnits: f.returnedUnits.value };
   if (storePinMoved && storePin) {
     const { lat, lng } = storePin.getLatLng();
     body.latitude = lat; body.longitude = lng;
@@ -3273,6 +3368,8 @@ document.addEventListener('click', (e) => {
   else if (t.id === 'requestEligibility') requestEligibility(t);
   else if (t.id === 'hideEligibility') hideEligibility();
   else if (t.id === 'historyMore') showMoreHistory();
+  else if (d.returnDecide !== undefined) decideReturn(t);
+  else if (t.id === 'ownerPushEnable') enableOwnerPush(t);
   else if (d.block !== undefined) openBlock(Number(d.block));
   else if (d.unblock !== undefined) unblockAccount(t);
 });
@@ -3329,7 +3426,7 @@ $('#mapToggle').addEventListener('click', toggleMap);
 
 $('#reserveDialog').addEventListener('submit', (e) => { if (e.target.id === 'reserveForm') submitReserve(e); });
 
-$('#storeSelect').addEventListener('change', (e) => { currentStoreId = Number(e.target.value); save(STORE_KEY + '.' + me.id, currentStoreId); today = null; insights = null; setStoreTab('today'); $('#pickupResult').innerHTML = ''; loadStoreDetails(); });
+$('#storeSelect').addEventListener('change', (e) => { returnsSeen = null; currentStoreId = Number(e.target.value); save(STORE_KEY + '.' + me.id, currentStoreId); today = null; insights = null; setStoreTab('today'); $('#pickupResult').innerHTML = ''; loadStoreDetails(); });
 $('#editStore').addEventListener('click', () => openStoreForm(currentStore()));
 $('#addStore').addEventListener('click', () => openStoreForm(null));
 $('#storeForm').addEventListener('submit', saveStore);
@@ -3400,6 +3497,11 @@ setInterval(() => {
   for (const el of $$('[data-countdown]')) el.textContent = untilText(el.dataset.countdown);
 }, 30000);
 
+// While a shop's Today dashboard is open, check every minute for food that came back.
+setInterval(() => {
+  if (me?.role === 'STORE_OWNER' && currentView === 'store' && !document.hidden && !$('#todayPanel').hidden) refreshReturns();
+}, 60000);
+
 // While Rescue Drops are on screen, refresh their live availability every 30 seconds.
 setInterval(() => {
   if (me?.role !== 'CONSUMER' || currentView !== 'shop' || document.hidden || $('#reserveDialog').open) return;
@@ -3425,6 +3527,7 @@ $('#langSelect').addEventListener('change', (e) => {
 updateWhere();
 api('/settings').then((s) => {
   maxPerReservation = s.maxQuantityPerReservation;
+  lateCancelMinutes = s.lateCancelMinutes ?? 0;
   $('#forgotOpen').hidden = !s.passwordReset;
 }).catch(() => {});
 // A "forgot password" link (#reset/<token>) or the link in the "password changed" email (#forgot).

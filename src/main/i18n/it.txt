@@ -1074,3 +1074,35 @@
 1094|Viene disconnesso ovunque e non può più accedere. Le prenotazioni aperte vengono annullate e il cibo torna in vendita. Puoi sbloccarlo in qualsiasi momento.
 1095|Account bloccato.
 1096|Account sbloccato. Può accedere di nuovo.
+1097|Prenotazione annullata da {x}
+1098|Non ritirato da {x}
+1099|{x}: rimettilo sullo scaffale
+1100|{x} è di nuovo nell'app
+1101|{x} è di nuovo nell'app. Lasciarlo lì o venderlo in negozio?
+1102|Di nuovo disponibile da {x}
+1103|{x} è di nuovo disponibile a {x} lei · fino alle {x}
+1104|È già stato deciso
+1105|Questa offerta è già terminata
+1106|Tornati indietro
+1107|Da prenotazioni annullate o non ritirate nelle ultime 24 ore. Se l'avevi messo da parte, scegli ora dove va.
+1108|Ricevi una notifica su questo dispositivo quando una prenotazione viene annullata o non ritirata.
+1109|Quando una prenotazione viene annullata o non ritirata
+1110|Chiedimelo ogni volta
+1111|Lasciare il cibo nell'app
+1112|Toglierlo dall'app per venderlo in negozio
+1113|Vieni avvisato in ogni caso. Finché non scegli, il cibo resta prenotabile nell'app.
+1114|{x} torna in vendita per gli altri. Non si può annullare. Il ritiro finisce tra meno di {n} minuti, quindi annullare ora conta come un ritiro mancato.
+1115|Annullata {x}
+1116|Non ritirata {x}
+1117|Lascia nell'app
+1118|Vendi in negozio
+1119|Di nuovo sullo scaffale: {n} (il resto è stato prenotato di nuovo)
+1120|Di nuovo sullo scaffale
+1121|Lasciato nell'app
+1122|Offerta terminata
+1123|{x} è tornato: una prenotazione è stata annullata.
+1124|{x} è tornato: non è stato ritirato.
+1125|Resta nell'app.
+1126|{n} tolti dall'app; il resto è stato prenotato di nuovo nel frattempo.
+1127|Tolto dall'app. Rimettilo sullo scaffale.
+1128|Questo browser non può mostrare notifiche. Tieni aperta questa pagina per vedere cosa torna indietro.

@@ -1075,3 +1075,35 @@
 1094|They are signed out everywhere and can no longer sign in. Their open reservations are cancelled and the food goes back on sale. You can unblock them at any time.
 1095|Account blocked.
 1096|Account unblocked. They can sign in again.
+1097|Reservation cancelled at {x}
+1098|Not collected at {x}
+1099|{x}: put it back on the shelf
+1100|{x} is back in the app
+1101|{x} is back in the app. Keep it there or sell it in the shop?
+1102|Back in stock at {x}
+1103|{x} is available again for {x} lei · until {x}
+1104|This was already decided
+1105|This offer has already ended
+1106|Came back
+1107|From cancelled or uncollected reservations in the last 24 hours. If you set it aside, choose where it goes now.
+1108|Get a notification on this device when a reservation is cancelled or not collected.
+1109|When a reservation is cancelled or not collected
+1110|Ask me each time
+1111|Keep the food in the app
+1112|Take it off the app, to sell in the shop
+1113|You are told either way. Until you choose, the food stays reservable in the app.
+1114|{x} goes back on sale for other people. This can't be undone. Pickup ends in less than {n} minutes, so cancelling now counts as a missed pickup.
+1115|Cancelled {x}
+1116|Not collected {x}
+1117|Keep in the app
+1118|Sell in the shop
+1119|Back to the shelf: {n} (the rest was reserved again)
+1120|Back to the shelf
+1121|Kept in the app
+1122|Offer ended
+1123|{x} came back: a reservation was cancelled.
+1124|{x} came back: it was not collected.
+1125|It stays in the app.
+1126|{n} taken off the app; the rest was reserved again meanwhile.
+1127|Taken off the app. Put it back on the shelf.
+1128|This browser can’t show notifications. Keep this page open to see what comes back.

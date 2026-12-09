@@ -372,6 +372,16 @@
 
           <div class="section-head" style="margin: 28px 0 8px"><h2 style="font-size: 17px">Waiting to be collected <span class="count" id="waitingCount">0</span></h2></div>
           <div id="storeOrders" class="pickup-list"></div>
+
+          <div id="returnsBlock" hidden>
+            <div class="section-head" style="margin: 28px 0 8px"><h2 style="font-size: 17px">Came back <span class="count" id="returnsCount">0</span></h2></div>
+            <p class="field-hint returns-hint">From cancelled or uncollected reservations in the last 24 hours. If you set it aside, choose where it goes now.</p>
+            <div id="storeReturns" class="pickup-list"></div>
+          </div>
+          <div class="owner-push">
+            <span class="field-hint" id="ownerPushStatus">Get a notification on this device when a reservation is cancelled or not collected.</span>
+            <button class="btn btn-sm" type="button" id="ownerPushEnable"><svg aria-hidden="true"><use href="#i-bell"/></svg><span>Turn on notifications</span></button>
+          </div>
         </div>
 
         <div class="card panel">
@@ -759,6 +769,15 @@
       <div id="storeSuggestions" class="suggestions inline" hidden></div>
       <div id="storeMap" class="map" style="height: 260px; min-height: 0" hidden></div>
       <p id="storeMapHint" class="field-hint" hidden>Drag the pin if it is not exactly on your shop.</p>
+      <div class="field">
+        <label class="field-label" for="storeReturnsPolicy">When a reservation is cancelled or not collected</label>
+        <select class="select" id="storeReturnsPolicy" name="returnedUnits" aria-describedby="storeReturnsHint">
+          <option value="ASK">Ask me each time</option>
+          <option value="APP">Keep the food in the app</option>
+          <option value="SHOP">Take it off the app, to sell in the shop</option>
+        </select>
+        <p class="field-hint" id="storeReturnsHint">You are told either way. Until you choose, the food stays reservable in the app.</p>
+      </div>
     </div>
     <div class="modal-foot">
       <button type="button" class="btn" data-close>Cancel</button>

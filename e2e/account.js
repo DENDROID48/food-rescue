@@ -9,7 +9,8 @@ const fs = require('fs');
 const path = require('path');
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
-const BASE = 'http://localhost:8080/';
+// The app under test; BASE_URL lets the tests use a copy on another port (see README).
+const BASE = process.env.BASE_URL || 'http://localhost:8080/';
 
 /** Like page.waitForFunction, which the page's security policy blocks (it needs eval). */
 async function waitFn(page, fn, arg, { timeout = 15000 } = {}) {
@@ -168,7 +169,7 @@ async function resetLinkFor(email) {
     await other.waitForSelector('#forgotSent:not([hidden])');
     await shot(other, 'acc-02-forgot');
     const link = await resetLinkFor(email);
-    expect(link.startsWith('http://localhost:8080/#reset/'), 'link ' + link);
+    expect(link.startsWith(BASE + '#reset/'), 'link ' + link);
     await other.goto(link);
     await other.waitForSelector('#resetDialog[open]');
     expect(!other.url().includes('reset'), 'token left in the address: ' + other.url());

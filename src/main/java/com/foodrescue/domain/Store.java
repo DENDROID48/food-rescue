@@ -79,4 +79,9 @@ public class Store implements Locatable {
     public ZoneId zone() {
         return ZoneId.of(timeZone);
     }
+
+    /** What happens to food that comes back from a cancelled or uncollected reservation. */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "returned_units", nullable = false, length = 10)
+    private ReturnPolicy returnedUnits = ReturnPolicy.ASK;
 }

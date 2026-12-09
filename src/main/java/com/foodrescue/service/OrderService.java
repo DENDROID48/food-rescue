@@ -37,6 +37,8 @@ public class OrderService {
     private final FoodItemRepository foodItemRepository;
     private final StoreService storeService;
     private final Clock clock;
+    private final ReturnService returnService;
+    private final com.foodrescue.config.NoShowProperties noShowProperties;
 
     // ------------------------------------------------------------------------------------
     // Consumer side
@@ -66,10 +68,14 @@ public class OrderService {
         Instant now = clock.instant();
         FoodItem item = foodItemRepository.findByIdForUpdate(order.getFoodItem().getId())
                 .orElseThrow(() -> new ResourceNotFoundException("Food item", order.getFoodItem().getId()));
+        order.setStatus(OrderStatus.CANCELLED);
+        order.setCancelledAt(now);
+        // Too late for anyone else to come for it: counts like a missed pickup.
+        order.setLateCancel(now.isAfter(order.getPickupDeadline().minus(java.time.Duration.ofMinutes(noShowProperties.lateCancelMinutes()))));
         if (item.isNotExpired(now)) {
             item.returnStock(order.getType(), order.getQuantity());
+            returnService.cameBack(order, item, com.foodrescue.domain.ReturnedUnit.Reason.CANCELLED);
         }
-        order.setStatus(OrderStatus.CANCELLED);
 
         log.info("User {} cancelled order {}", userId, orderId);
         return OrderResponse.from(order);

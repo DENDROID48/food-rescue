@@ -4,7 +4,8 @@ const fs = require('fs');
 const path = require('path');
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
-const BASE = 'http://localhost:8080/';
+// The app under test; BASE_URL lets the tests use a copy on another port (see README).
+const BASE = process.env.BASE_URL || 'http://localhost:8080/';
 const OUT = process.argv[2] || path.join(__dirname, 'screenshots');
 fs.mkdirSync(OUT, { recursive: true });
 const results = [];

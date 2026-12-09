@@ -18,9 +18,11 @@ public record StoreRequest(
         @DecimalMin("-90") @DecimalMax("90") Double latitude,
         @DecimalMin("-180") @DecimalMax("180") Double longitude,
         /** Optional IANA time zone such as "Europe/Bucharest"; checked in StoreService. */
-        @Size(max = 40) String timeZone) {
+        @Size(max = 40) String timeZone,
+        /** Optional: what to do with food from cancelled or uncollected reservations (ASK when new). */
+        com.foodrescue.domain.ReturnPolicy returnedUnits) {
 
     public StoreRequest(String name, String address, Double latitude, Double longitude) {
-        this(name, address, latitude, longitude, null);
+        this(name, address, latitude, longitude, null, null);
     }
 }
