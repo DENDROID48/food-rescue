@@ -24,7 +24,7 @@ OpenStreetMap; without them, food search still works as a list.
 
 ```bash
 mvn spring-boot:run      # http://localhost:8080, in-memory database with demo data
-mvn test                 # 193 unit and integration tests
+mvn test                 # 195 unit and integration tests
 ```
 
 Browser tests that drive the real page are in [`e2e/`](e2e/README.md).
@@ -247,6 +247,16 @@ units if someone reserved some again meanwhile). In the store details the shop c
 keep it in the app or always take it off. Food that stays in the app is announced as "Back in
 stock" to customers who favourite the product or follow the shop (not to whoever cancelled), within
 the usual alert limits.
+
+**Live updates (WebSocket).** The shop's Today dashboard keeps a WebSocket open to `/ws/store`
+(`live/StoreSocketHandler`). The page sends its login token as the first message, since browsers
+cannot add headers to a WebSocket and a token in the address would end up in logs. The server
+checks it like any API call and checks that the store is the owner's. From then on, the moment a
+reservation is made, cancelled, collected or not collected at that store, the server sends
+`{"type": "changed", "reason": "CANCELLED"}` (after the change is saved) and the dashboard
+redraws, with a "Live updates" label while connected. It reconnects by itself; while it is
+down, the page checks every minute instead. `LiveUpdatesIntegrationTest` opens real sockets
+against a running server.
 
 Administrators can find anyone under **People** on the Admin page (with their missed pickups) and
 block an account, with an optional note other administrators can read. A blocked person is signed

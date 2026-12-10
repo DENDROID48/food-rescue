@@ -81,6 +81,10 @@ async function available(page) {
     expect(await o.isHidden('#returnsBlock'), 'Came back shown with nothing in it');
   });
 
+  await step(o, 'the dashboard is connected for live updates (WebSocket)', async () => {
+    await o.waitForSelector('#liveBadge:not([hidden])');
+  });
+
   await step(fan, 'a follower of the shop wants favourite alerts', async () => {
     await login(fan, 'student@example.com');
     await fan.evaluate(async () => {
@@ -92,10 +96,21 @@ async function available(page) {
 
   await step(o, 'a cancellation shows up under "Came back" with a toast, and the shop can take it off the app', async () => {
     await login(c, 'beneficiary@example.com');
-    await reserveAndCancel(c, 2);
+    // A reservation alone already shows up live under "Waiting to be collected".
+    const orderId = await c.evaluate(async () => {
+      const h = { Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('foodrescue.token')), 'Content-Type': 'application/json' };
+      const items = await (await fetch('/api/v1/food-items/nearby?lat=45.7537&lng=21.2257&radiusKm=1')).json();
+      const bag = items.find((i) => i.name === 'Assorted pastries bag');
+      return (await (await fetch(`/api/v1/food-items/${bag.id}/reservations`, { method: 'POST', headers: h, body: JSON.stringify({ quantity: 2 }) })).json()).orderId;
+    });
+    await o.waitForFunction(() => document.querySelector('#waitingCount').textContent === '1', null, { timeout: 5000 });
+    await c.evaluate(async (id) => {
+      await fetch(`/api/v1/orders/${id}/cancel`, { method: 'POST', headers: { Authorization: 'Bearer ' + JSON.parse(localStorage.getItem('foodrescue.token')) } });
+    }, orderId);
     expect(await available(c) === 6, 'not back in the app');
-    await o.evaluate(() => refreshReturns()); // what the page does every minute
-    await o.waitForSelector('#returnsBlock:not([hidden]) .return-row.is-open');
+    // No refresh: the WebSocket brings it within moments.
+    await o.waitForSelector('#returnsBlock:not([hidden]) .return-row.is-open', { timeout: 5000 });
+    await o.waitForFunction(() => document.querySelector('#waitingCount').textContent === '0', null, { timeout: 5000 });
     await o.waitForSelector('.toast:has-text("came back: a reservation was cancelled")');
     expect((await o.textContent('#storeReturns')).includes('Assorted pastries bag × 2'), 'row text');
     await shot(o, 'returns-01-came-back');
@@ -126,8 +141,7 @@ async function available(page) {
     await reserveAndCancel(c, 1);
     // The reserved unit never returns to the app: stock stays one lower.
     expect(await available(c) === before - 1, 'went back into the app: ' + before + ' → ' + await available(c));
-    await o.evaluate(() => refreshReturns());
-    await o.waitForFunction(() => document.querySelectorAll('#storeReturns .return-row').length === 2);
+    await o.waitForFunction(() => document.querySelectorAll('#storeReturns .return-row').length === 2, null, { timeout: 5000 });
     expect(!(await o.locator('#storeReturns .return-row.is-open').count()), 'still asks');
   });
 

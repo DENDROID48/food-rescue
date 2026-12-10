@@ -1106,3 +1106,5 @@
 1126|{n} retiradas da aplicação; o resto foi reservado entretanto.
 1127|Retirado da aplicação. Volte a pô-lo na prateleira.
 1128|Este navegador não consegue mostrar notificações. Mantenha esta página aberta para ver o que volta.
+1129|Atualizações em direto
+1130|Esta página atualiza-se sozinha assim que algo muda

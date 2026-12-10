@@ -46,7 +46,8 @@ class OrderServiceTest {
     @BeforeEach
     void setUp() {
         service = new OrderService(orderRepository, foodItemRepository, storeService, Clock.fixed(NOW, ZoneOffset.UTC),
-                org.mockito.Mockito.mock(ReturnService.class), new com.foodrescue.config.NoShowProperties(30, 3, 5, 30));
+                org.mockito.Mockito.mock(ReturnService.class), new com.foodrescue.config.NoShowProperties(30, 3, 5, 30),
+                org.mockito.Mockito.mock(org.springframework.context.ApplicationEventPublisher.class));
 
         customer = new User();
         customer.setId(7L);

@@ -55,7 +55,8 @@ class FoodItemServiceTest {
     void setUp() {
         FoodRescueProperties props = new FoodRescueProperties(25, 60, 1, 5);
         service = new FoodItemService(foodItemRepository, orderRepository, userRepository,
-                props, Clock.fixed(NOW, ZoneOffset.UTC), mock(NoShowService.class));
+                props, Clock.fixed(NOW, ZoneOffset.UTC), mock(NoShowService.class),
+                mock(org.springframework.context.ApplicationEventPublisher.class));
 
         user = new User();
         user.setEligibilityStatus(EligibilityStatus.APPROVED);

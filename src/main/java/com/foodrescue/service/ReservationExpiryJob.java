@@ -34,6 +34,7 @@ public class ReservationExpiryJob {
     private final FoodItemRepository foodItemRepository;
     private final Clock clock;
     private final ReturnService returnService;
+    private final org.springframework.context.ApplicationEventPublisher events;
 
     @Scheduled(fixedDelayString = "${foodrescue.expiry-job-delay-ms:60000}")
     @Transactional
@@ -43,6 +44,7 @@ public class ReservationExpiryJob {
 
         for (Order order : overdue) {
             order.setStatus(OrderStatus.EXPIRED);
+            events.publishEvent(new com.foodrescue.live.StoreChanged(order.getFoodItem().getStore().getId(), com.foodrescue.live.StoreChanged.NOT_COLLECTED));
 
             // Lock the item row so this restock cannot race with a customer reserving it.
             FoodItem item = foodItemRepository.findByIdForUpdate(order.getFoodItem().getId()).orElse(null);

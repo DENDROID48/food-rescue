@@ -1111,3 +1111,9 @@ html.i18n-pending body { visibility: hidden; }
   .return-row { grid-template-columns: 1fr; }
   .return-actions { justify-content: flex-start; }
 }
+
+/* Store owner: the dashboard is connected for live updates */
+.live-badge { vertical-align: middle; margin-left: 6px; font-size: var(--text-xs); }
+.live-badge::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--forest-600); margin-right: 6px; vertical-align: 1px; animation: live-pulse 2s ease-in-out infinite; }
+@keyframes live-pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .live-badge::before { animation: none; } }

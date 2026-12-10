@@ -39,6 +39,7 @@ public class OrderService {
     private final Clock clock;
     private final ReturnService returnService;
     private final com.foodrescue.config.NoShowProperties noShowProperties;
+    private final org.springframework.context.ApplicationEventPublisher events;
 
     // ------------------------------------------------------------------------------------
     // Consumer side
@@ -77,6 +78,7 @@ public class OrderService {
             returnService.cameBack(order, item, com.foodrescue.domain.ReturnedUnit.Reason.CANCELLED);
         }
 
+        events.publishEvent(new com.foodrescue.live.StoreChanged(item.getStore().getId(), com.foodrescue.live.StoreChanged.CANCELLED));
         log.info("User {} cancelled order {}", userId, orderId);
         return OrderResponse.from(order);
     }
@@ -115,6 +117,7 @@ public class OrderService {
 
         order.setStatus(OrderStatus.PICKED_UP);
         order.setPickedUpAt(clock.instant());
+        events.publishEvent(new com.foodrescue.live.StoreChanged(storeId, com.foodrescue.live.StoreChanged.PICKED_UP));
         log.info("Store {} handed over order {}", storeId, order.getId());
         return OrderResponse.from(order);
     }

@@ -47,6 +47,8 @@ public class FoodItemService {
     private final FoodRescueProperties properties;
     private final Clock clock;
     private final NoShowService noShows;
+    /** Tells the shop's open dashboards (live updates). */
+    private final org.springframework.context.ApplicationEventPublisher events;
 
     /** SecureRandom (not Random) because pickup codes should not be guessable. */
     private final SecureRandom secureRandom = new SecureRandom();
@@ -142,6 +144,7 @@ public class FoodItemService {
         BigDecimal total = item.getDiscountedPrice().multiply(BigDecimal.valueOf(quantity));
         Order order = buildOrder(user, item, quantity, total, OrderType.PURCHASE, now);
 
+        events.publishEvent(new com.foodrescue.live.StoreChanged(item.getStore().getId(), com.foodrescue.live.StoreChanged.RESERVED));
         log.info("User {} reserved {} x item {}", userId, quantity, foodItemId);
         return OrderResponse.from(orderRepository.save(order));
     }
@@ -199,6 +202,7 @@ public class FoodItemService {
 
         Order order = buildOrder(user, item, 1, new BigDecimal("0.00"), OrderType.PAY_IT_FORWARD, now);
 
+        events.publishEvent(new com.foodrescue.live.StoreChanged(item.getStore().getId(), com.foodrescue.live.StoreChanged.RESERVED));
         log.info("User {} claimed a Pay-It-Forward unit of item {}", userId, foodItemId);
         return OrderResponse.from(orderRepository.save(order));
     }

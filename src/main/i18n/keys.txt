@@ -1107,3 +1107,5 @@
 1126|{n} taken off the app; the rest was reserved again meanwhile.
 1127|Taken off the app. Put it back on the shelf.
 1128|This browser can’t show notifications. Keep this page open to see what comes back.
+1129|Live updates
+1130|This page updates by itself the moment something changes

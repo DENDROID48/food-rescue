@@ -1106,3 +1106,5 @@
 1126|{n} retirés de l'appli ; le reste a été réservé entre-temps.
 1127|Retiré de l'appli. Remettez-le en rayon.
 1128|Ce navigateur ne peut pas afficher de notifications. Gardez cette page ouverte pour voir ce qui revient.
+1129|Mises à jour en direct
+1130|Cette page se met à jour toute seule dès que quelque chose change

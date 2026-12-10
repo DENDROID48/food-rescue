@@ -1106,3 +1106,5 @@
 1126|{n} scoase din aplicație; restul a fost rezervat din nou între timp.
 1127|Scos din aplicație. Pune-l înapoi pe raft.
 1128|Acest browser nu poate afișa notificări. Ține pagina deschisă ca să vezi ce revine.
+1129|Actualizări live
+1130|Pagina se actualizează singură imediat ce se schimbă ceva

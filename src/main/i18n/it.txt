@@ -1106,3 +1106,5 @@
 1126|{n} tolti dall'app; il resto è stato prenotato di nuovo nel frattempo.
 1127|Tolto dall'app. Rimettilo sullo scaffale.
 1128|Questo browser non può mostrare notifiche. Tieni aperta questa pagina per vedere cosa torna indietro.
+1129|Aggiornamenti in tempo reale
+1130|Questa pagina si aggiorna da sola appena cambia qualcosa

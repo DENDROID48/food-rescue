@@ -530,6 +530,7 @@ async function signIn(auth) {
 async function signOut() {
   // A shared phone or computer must not keep receiving the previous person's alerts.
   if (me && me.role !== 'ADMIN') await Promise.race([releasePush(), new Promise((r) => setTimeout(r, 1500))]);
+  closeStoreSocket();
   token = null; me = null; currentStoreId = null; myOrders = []; historyShown = HISTORY_PAGE; nearbyItems = [];
   radar = null; favStores = new Set(); favProducts = new Set(); radarProfile = null;
   $('#forYou').hidden = true;
@@ -1770,6 +1771,7 @@ async function loadStores() {
   select.value = currentStoreId;
   loadStoreDetails();
   if (location.hash === '#store/insights') setStoreTab('insights');
+  connectStoreSocket();
 }
 
 function renderStoreHead() {
@@ -1824,6 +1826,65 @@ async function loadStoreDetails() {
   renderReminder();
 }
 
+// ---------- store owner: live updates over a WebSocket ----------
+
+/**
+ * The Today dashboard listens on /ws/store: the server sends {"type": "changed", "reason": ...}
+ * the moment a reservation is made, cancelled, collected or not collected at this store, and the
+ * dashboard reloads at once. The login goes in the first message (browsers cannot add headers to
+ * a WebSocket). If the connection drops it comes back by itself; meanwhile the page checks every minute.
+ */
+let storeSocket = null;
+let socketStoreId = null;
+let socketRetry = 0;
+let socketTimer = null;
+let liveOn = false;
+
+function connectStoreSocket() {
+  if (me?.role !== 'STORE_OWNER' || !currentStoreId || !token || !('WebSocket' in window)) return;
+  if (storeSocket && socketStoreId === currentStoreId && storeSocket.readyState <= WebSocket.OPEN) return;
+  closeStoreSocket();
+  const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/store`);
+  storeSocket = ws;
+  socketStoreId = currentStoreId;
+  ws.onopen = () => ws.send(JSON.stringify({ type: 'auth', token, storeId: socketStoreId }));
+  ws.onmessage = (e) => {
+    let m;
+    try { m = JSON.parse(e.data); } catch { return; }
+    if (m.type === 'ready') { socketRetry = 0; setLive(true); }
+    else if (m.type === 'changed') onStoreChanged(m.reason);
+    else if (m.type === 'error') ws.refused = true; // signed out or not this owner's store: do not retry
+  };
+  ws.onclose = () => {
+    if (storeSocket !== ws) return; // replaced on purpose
+    storeSocket = null;
+    setLive(false);
+    if (!ws.refused && me?.role === 'STORE_OWNER') {
+      socketTimer = setTimeout(connectStoreSocket, Math.min(30000, 1000 * 2 ** socketRetry++));
+    }
+  };
+}
+
+function closeStoreSocket() {
+  clearTimeout(socketTimer);
+  const ws = storeSocket;
+  storeSocket = null;
+  ws?.close();
+  setLive(false);
+}
+
+function setLive(on) {
+  liveOn = on;
+  $('#liveBadge').hidden = !on;
+}
+
+function onStoreChanged(reason) {
+  if (currentView !== 'store') return;
+  // Food that came back gets its toast; everything else just redraws the dashboard.
+  if (reason === 'CANCELLED' || reason === 'NOT_COLLECTED') refreshReturns().then(() => loadStoreDetails());
+  else loadStoreDetails();
+}
+
 // ---------- store owner: food that came back ----------
 
 let storeReturns = [];
@@ -1856,6 +1917,7 @@ function renderReturns() {
 /** Checks for food that came back since the dashboard loaded; new ones are announced with a toast. */
 async function refreshReturns() {
   if (!currentStoreId) return;
+  connectStoreSocket(); // also brings the live connection back if it dropped
   try { storeReturns = await api(`/stores/${currentStoreId}/returns`); } catch { return; }
   const fresh = returnsSeen ? storeReturns.filter((r) => !returnsSeen.has(r.id)) : [];
   returnsSeen = new Set(storeReturns.map((r) => r.id));
@@ -3426,7 +3488,7 @@ $('#mapToggle').addEventListener('click', toggleMap);
 
 $('#reserveDialog').addEventListener('submit', (e) => { if (e.target.id === 'reserveForm') submitReserve(e); });
 
-$('#storeSelect').addEventListener('change', (e) => { returnsSeen = null; currentStoreId = Number(e.target.value); save(STORE_KEY + '.' + me.id, currentStoreId); today = null; insights = null; setStoreTab('today'); $('#pickupResult').innerHTML = ''; loadStoreDetails(); });
+$('#storeSelect').addEventListener('change', (e) => { returnsSeen = null; currentStoreId = Number(e.target.value); connectStoreSocket(); save(STORE_KEY + '.' + me.id, currentStoreId); today = null; insights = null; setStoreTab('today'); $('#pickupResult').innerHTML = ''; loadStoreDetails(); });
 $('#editStore').addEventListener('click', () => openStoreForm(currentStore()));
 $('#addStore').addEventListener('click', () => openStoreForm(null));
 $('#storeForm').addEventListener('submit', saveStore);
@@ -3499,7 +3561,7 @@ setInterval(() => {
 
 // While a shop's Today dashboard is open, check every minute for food that came back.
 setInterval(() => {
-  if (me?.role === 'STORE_OWNER' && currentView === 'store' && !document.hidden && !$('#todayPanel').hidden) refreshReturns();
+  if (me?.role === 'STORE_OWNER' && currentView === 'store' && !document.hidden && !$('#todayPanel').hidden && !liveOn) refreshReturns();
 }, 60000);
 
 // While Rescue Drops are on screen, refresh their live availability every 30 seconds.

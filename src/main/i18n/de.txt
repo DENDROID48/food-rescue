@@ -1106,3 +1106,5 @@
 1126|{n} aus der App genommen; der Rest wurde inzwischen wieder reserviert.
 1127|Aus der App genommen. Stell es zurück ins Regal.
 1128|Dieser Browser kann keine Benachrichtigungen anzeigen. Lass diese Seite offen, um zu sehen, was zurückkommt.
+1129|Live-Aktualisierung
+1130|Diese Seite aktualisiert sich von selbst, sobald sich etwas ändert
