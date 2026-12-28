@@ -1036,6 +1036,92 @@ a { color: var(--ink); text-decoration-color: var(--accent); }
 .site-footer { background: var(--ink); color: rgba(255, 255, 255, .7); border-top: 0; }
 .site-footer a, .site-footer .link-btn { color: #fff; }
 
+/* 10f. Spotlight details --------------------------------------------------- */
+/* A night-dark welcome panel with a warm light falling into it, headline text
+   with a soft gradient, a glowing edge on the one button that matters, mono
+   labels and dot separators. Used sparingly so the working screens stay calm. */
+:root {
+  --night: #0b0d12;
+  --night-2: #16191f;
+  --night-line: #2a2e36;
+  --glow: #ff7950;
+  --glow-deep: #cd3100;
+}
+
+/* Monospace small labels */
+.eyebrow, .code-box small, .ticket-code small {
+  font-family: var(--font-mono); font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+}
+
+/* Dot separators instead of a middle dot character */
+.food-store .sep { font-size: 0; width: 3px; height: 3px; border-radius: 50%; background: var(--sage-400); flex-shrink: 0; }
+
+/* Glowing edge on the main call to action. ::after is taken by the loading spinner. */
+.hero .btn-primary, .auth-form .btn-primary { isolation: isolate; }
+.hero .btn-primary::before, .auth-form .btn-primary::before {
+  content: ''; position: absolute; inset: -2px; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(98deg, rgba(255, 177, 153, 0) 35%, rgba(255, 177, 153, .35) 80%, var(--glow) 95%);
+  filter: blur(6px); opacity: .9; transition: opacity var(--t-base) var(--ease), filter var(--t-base) var(--ease);
+}
+.hero .btn-primary:hover::before, .auth-form .btn-primary:hover::before { opacity: 1; filter: blur(10px); }
+.hero .btn-primary, .auth-form .btn-primary { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), inset 0 -1px 0 rgba(0, 0, 0, .15); }
+
+/* The welcome hero for people who haven't rescued anything yet */
+.hero:not(.is-compact) {
+  position: relative; overflow: hidden; isolation: isolate;
+  margin-top: var(--s-2); padding: clamp(32px, 5vw, 72px); border: 0; border-radius: 30px;
+  background:
+    radial-gradient(60% 80% at 85% 0%, rgba(255, 121, 80, .28), transparent 60%),
+    radial-gradient(45% 60% at 10% 110%, rgba(213, 216, 246, .12), transparent 70%),
+    var(--night);
+  color: #fff;
+}
+/* A faint light beam across the panel */
+.hero:not(.is-compact)::before {
+  content: ''; position: absolute; z-index: -1; top: -40%; right: 18%; width: 160px; height: 180%;
+  background: linear-gradient(180deg, rgba(255, 177, 153, .22), rgba(255, 121, 80, 0) 70%);
+  transform: rotate(28deg); filter: blur(30px); pointer-events: none;
+}
+.hero:not(.is-compact) h1 {
+  background: linear-gradient(135deg, #fff 30%, #d5d8f6 80%, #fdf7fe);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  font-size: clamp(40px, 5vw, 66px); letter-spacing: -.05em; line-height: .95;
+}
+.hero:not(.is-compact) h1 em {
+  background: linear-gradient(95deg, #ffb199 0%, var(--glow) 45%, #ff4d29 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero:not(.is-compact) .eyebrow { color: #ffb199; }
+.hero:not(.is-compact) .hero-copy > p { color: rgba(255, 255, 255, .68); }
+.hero:not(.is-compact) .hero-steps li { color: rgba(255, 255, 255, .8); }
+.hero:not(.is-compact) .hero-steps b { background: transparent; border-color: var(--night-line); color: #fff; }
+.hero:not(.is-compact) .btn:not(.btn-primary) { --btn-bg: rgba(255, 255, 255, .06); --btn-fg: #fff; --btn-border: var(--night-line); }
+.hero:not(.is-compact) .btn:not(.btn-primary):hover { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .3); }
+.hero:not(.is-compact) .hero-photo { border: 1px solid var(--night-line); }
+/* The count floats over the photo like a dark card */
+.hero:not(.is-compact) .hero-note {
+  background: var(--night-2); color: #fff; border: 1px solid var(--night-line);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .5);
+}
+.hero:not(.is-compact) .hero-note span { color: rgba(255, 255, 255, .65); }
+.hero:not(.is-compact) .hero-note strong { color: #fff; }
+.hero:not(.is-compact) .hero-note .hero-note-icon { color: #fff; }
+.hero:not(.is-compact) .photo-tag { background: rgba(11, 13, 18, .75); }
+
+/* Highlighted figure on the store dashboard gets the same warm light */
+.stat.is-accent {
+  background: radial-gradient(90% 120% at 100% 0%, rgba(255, 121, 80, .3), transparent 60%), var(--night);
+  border-color: var(--night);
+}
+
+@media (max-width: 720px) {
+  .hero:not(.is-compact) { padding: 28px 20px; border-radius: 22px; margin-left: -4px; margin-right: -4px; }
+  .hero:not(.is-compact)::before { right: 0; width: 100px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .btn-primary::before, .auth-form .btn-primary::before { transition: none; }
+}
+
 /* 11. Responsive ----------------------------------------------------------- */
 @media (max-width: 1100px) {
   .browse { grid-template-columns: minmax(0, 1fr) 320px; }
