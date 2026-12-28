@@ -8,45 +8,49 @@
 
 /* 1. Tokens ---------------------------------------------------------------- */
 :root {
-  /* Colour */
-  --forest-900: #0d3528;
-  --forest-800: #12432f;
-  --forest-700: #17543e;   /* primary brand */
-  --forest-600: #1f6a4e;
-  --forest-500: #2f7f5f;
-  --sage-50:  #f2f5ee;
-  --sage-100: #e7eee2;
-  --sage-200: #d5e2cd;
-  --sage-400: #9db69f;
-  --sage-600: #5e7d66;   /* icons and large text only */
-  --sage-700: #46624f;   /* small text on light surfaces */
-  --cream:    #f8f5ee;     /* page background */
+  /* Colour. The old names are kept so every component picks up the new palette:
+     "forest" is now the navy ink, "sage" the cool-grey and beige tints,
+     "sun" the orange accent. */
+  --forest-900: #0b111c;
+  --forest-800: #151d2d;
+  --forest-700: #151d2d;   /* primary brand: deep navy */
+  --forest-600: #2e374b;
+  --forest-500: #46516a;
+  --sage-50:  #f5f4ef;
+  --sage-100: #eeeadb;
+  --sage-200: #e4dec4;     /* beige */
+  --sage-400: #c1b99a;
+  --sage-600: #6b7585;     /* icons and large text only */
+  --sage-700: #4f5a6b;     /* small text on light surfaces */
+  --cream:    #f3f3f4;     /* page background, off-white */
   --paper:    #ffffff;
-  --sand-100: #f1ece0;
-  --line:     #e5dfd1;
-  --line-soft:#eee9de;
-  --ink:      #1d2a24;     /* body text, charcoal with a hint of green */
-  --ink-2:    #3d4c45;
-  --muted:    #5f6d66;     /* 5.4:1 on cream */
-  --sun-300:  #f7cf74;
-  --sun-400:  #f2b544;     /* warm highlight */
-  --sun-100:  #fdf1d3;
-  --sun-ink:  #7a4f00;
-  --tomato:   #b8402c;
-  --tomato-100: #fbe8e3;
+  --sand-100: #ebebec;
+  --line:     #d9dade;
+  --line-soft:#e6e7ea;
+  --ink:      #151d2d;
+  --ink-2:    #2e374b;
+  --muted:    #5d6573;     /* 5.6:1 on the page background */
+  --sun-300:  #f46938;     /* orange on dark surfaces */
+  --sun-400:  #ea4f1f;     /* orange accent, fills only */
+  --sun-100:  #fde8df;
+  --sun-ink:  #a5360f;
+  --accent:   #d2441a;     /* orange that carries white text at 4.6:1 */
+  --accent-hover: #b53a14;
+  --tomato:   #b42318;
+  --tomato-100: #fef3f2;
   --sky:      #2f6fd6;
 
-  /* Type */
-  --font-display: 'Outfit', 'Avenir Next', system-ui, sans-serif;
-  --font-body: 'DM Sans', 'Avenir Next', system-ui, sans-serif;
+  /* Type: one family, heavy and tight for headings */
+  --font-display: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, monospace;
   --text-xs: 12px;
   --text-sm: 13px;
   --text-md: 15px;
   --text-lg: 17px;
-  --text-xl: 21px;
-  --text-2xl: clamp(24px, 2.4vw, 30px);
-  --text-3xl: clamp(34px, 4.6vw, 56px);
+  --text-xl: 22px;
+  --text-2xl: clamp(26px, 2.8vw, 36px);
+  --text-3xl: clamp(40px, 6vw, 72px);
 
   /* Spacing (4 px grid) */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px;
@@ -55,14 +59,14 @@
   /* Shape */
   --r-sm: 8px;
   --r-md: 12px;
-  --r-lg: 18px;
-  --r-xl: 26px;
+  --r-lg: 16px;
+  --r-xl: 24px;
   --r-pill: 999px;
 
-  /* Depth */
-  --shadow-sm: 0 1px 2px rgba(29, 42, 36, .05), 0 1px 1px rgba(29, 42, 36, .03);
-  --shadow-md: 0 6px 18px rgba(29, 42, 36, .07), 0 1px 3px rgba(29, 42, 36, .05);
-  --shadow-lg: 0 22px 50px rgba(18, 52, 38, .16), 0 4px 12px rgba(18, 52, 38, .06);
+  /* Depth: borders do the work, shadows are kept for things that float */
+  --shadow-sm: none;
+  --shadow-md: 0 8px 24px rgba(21, 29, 45, .08);
+  --shadow-lg: 0 20px 48px rgba(21, 29, 45, .16);
 
   /* Motion */
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -71,7 +75,7 @@
   --t-slow: 300ms;
 
   --header-h: 68px;
-  --focus: 0 0 0 3px var(--cream), 0 0 0 5px var(--forest-600);
+  --focus: 0 0 0 3px var(--cream), 0 0 0 5px var(--accent);
 }
 
 /* 2. Base ------------------------------------------------------------------ */
@@ -934,6 +938,104 @@ dialog.modal::backdrop { background: rgba(13, 30, 23, .5); backdrop-filter: blur
   .hbar { grid-template-columns: 96px minmax(0, 1fr) 36px; }
 }
 
+/* 10e. Visual language ----------------------------------------------------- */
+/* Navy ink, one warm orange, beige for secondary actions. Heavy, tightly set
+   headings; pill buttons; flat cards with a hairline border instead of glow. */
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -.03em; line-height: 1.08; }
+h1 { letter-spacing: -.045em; line-height: .98; }
+h3 { letter-spacing: -.015em; }
+a { color: var(--ink); text-decoration-color: var(--accent); }
+::selection { background: var(--sun-100); }
+
+.btn { border-radius: var(--r-pill); font-weight: 500; padding: 10px 20px; }
+.btn:hover { border-color: var(--ink); background: var(--paper); }
+.btn-primary { --btn-bg: var(--accent); --btn-fg: #fff; --btn-border: var(--accent); box-shadow: none; }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); box-shadow: none; }
+.btn-sun { --btn-bg: var(--sage-200); --btn-fg: var(--ink); --btn-border: rgba(21, 29, 45, .2); }
+.btn-sun:hover { background: #d8d0b0; border-color: rgba(21, 29, 45, .3); }
+.btn-ghost { color: var(--ink); }
+.btn-ghost:hover { background: var(--sand-100); }
+.btn-sm, .btn-lg { border-radius: var(--r-pill); }
+.btn-lg { padding: 14px 28px; }
+.link-btn { color: var(--ink); text-decoration-color: var(--accent); }
+.input, .select { border-radius: 10px; border-color: var(--line); }
+.input:hover, .select:hover { border-color: var(--forest-500); }
+.input:focus, .select:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(21, 29, 45, .1); }
+
+.card { border-color: var(--line-soft); box-shadow: none; }
+.eyebrow { color: var(--sun-ink); letter-spacing: .14em; font-weight: 500; }
+.eyebrow.on-dark { color: var(--sun-300); }
+.badge { font-weight: 500; }
+.badge-solid { background: var(--ink); }
+.count { background: var(--ink); color: #fff; }
+
+/* Header: solid, no frosted glass */
+.site-header { background: var(--cream); backdrop-filter: none; }
+.site-header.is-scrolled { background: var(--cream); border-bottom-color: var(--line); }
+.brand-mark { border-radius: 50%; background: var(--accent); color: #fff; }
+.brand-word { color: var(--ink); letter-spacing: -.04em; }
+.brand-word i { color: var(--accent); }
+.main-nav { background: transparent; padding: 0; gap: 2px; }
+.main-nav button { font-weight: 500; color: var(--muted); }
+.main-nav button:hover { color: var(--ink); background: var(--sand-100); }
+.main-nav button[aria-current="page"] { background: var(--ink); color: #fff; box-shadow: none; }
+.nav-dot { background: var(--accent); color: #fff; }
+.main-nav button[aria-current="page"] .nav-dot { background: #fff; color: var(--ink); }
+
+/* Discover hero: large type, photo with square-ish corners, no floating glow */
+.hero { padding: var(--s-10) 0 var(--s-12); border-bottom: 1px solid var(--line); margin-bottom: var(--s-4); }
+.hero h1 em { color: var(--accent); }
+.hero h1 em::after { display: none; }
+.hero-copy > p { color: var(--muted); font-size: 18px; }
+.hero-steps b { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 500; }
+.hero-photo { border-radius: var(--r-xl); box-shadow: none; }
+.hero-note { box-shadow: none; border: 1px solid var(--line); border-radius: var(--r-lg); }
+.hero-note .hero-note-icon { border-radius: 50%; background: var(--accent); color: #fff; }
+.hero-note strong { font-weight: 700; }
+.hero.is-compact { border-bottom: 0; margin-bottom: 0; }
+
+/* Sign in: navy wash over the photo */
+.auth { box-shadow: none; border-color: var(--line); }
+.auth-visual { background: var(--ink); }
+.auth-visual::before { background: linear-gradient(180deg, rgba(21, 29, 45, .05) 0%, rgba(21, 29, 45, .4) 35%, rgba(21, 29, 45, .88) 65%, rgba(21, 29, 45, .97) 100%); }
+.auth-visual h1 { letter-spacing: -.05em; line-height: .95; }
+.auth-visual h1 em { color: var(--sun-300); }
+.auth-tabs button[aria-selected="true"], .segmented button[aria-selected="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+.role-option input:checked + span { border-color: var(--ink); background: var(--paper); box-shadow: inset 0 0 0 1px var(--ink); }
+.demo-grid button { background: var(--paper); }
+.demo-grid button:hover { border-color: var(--ink); background: var(--paper); }
+
+/* Food cards: flat, lift on hover with a border change rather than a shadow */
+.food-card:hover { transform: translateY(-2px); box-shadow: none; border-color: var(--ink); }
+.food-card.is-highlighted { box-shadow: 0 0 0 2px var(--accent); }
+.save-badge { background: var(--accent); color: #fff; font-weight: 700; box-shadow: none; }
+.free-badge { box-shadow: none; color: var(--ink); }
+.fact { background: var(--cream); font-weight: 500; }
+.fact.is-urgent { background: var(--sun-100); color: var(--sun-ink); }
+.price-now { color: var(--ink); font-weight: 700; letter-spacing: -.04em; }
+.photo-tag { background: rgba(21, 29, 45, .7); backdrop-filter: none; }
+.pin { background: var(--accent); }
+
+/* Store owner figures read like the big numbers on a landing page */
+.stat strong { font-weight: 700; font-size: 40px; letter-spacing: -.045em; line-height: 1; }
+.stat.is-accent { background: var(--ink); border-color: var(--ink); }
+.stat.is-accent strong { color: #fff; }
+.order-active { border-left-color: var(--accent); }
+.code-box { background: var(--cream); border-color: var(--forest-500); }
+.total-row strong { color: var(--ink); }
+.ticket-code { background: var(--ink); }
+.steps li::before { background: var(--ink); color: #fff; font-weight: 500; }
+.check-anim circle { fill: var(--sun-100); stroke: var(--accent); }
+.check-anim path { stroke: var(--accent); }
+.pickup-result .check-small { background: var(--accent); }
+.toast.ok { background: var(--ink); }
+.toast.ok svg { color: var(--sun-300); }
+.empty { border-color: var(--line); background: transparent; }
+.empty-icon { background: var(--sand-100); color: var(--ink); }
+.avatar { background: var(--sage-200); color: var(--ink); border-color: rgba(21, 29, 45, .12); }
+.site-footer { background: var(--ink); color: rgba(255, 255, 255, .7); border-top: 0; }
+.site-footer a, .site-footer .link-btn { color: #fff; }
+
 /* 11. Responsive ----------------------------------------------------------- */
 @media (max-width: 1100px) {
   .browse { grid-template-columns: minmax(0, 1fr) 320px; }
@@ -961,7 +1063,7 @@ dialog.modal::backdrop { background: rgba(13, 30, 23, .5); backdrop-filter: blur
   main { padding-top: var(--s-4); }
   .header-inner { gap: var(--s-3); }
   .brand-word { font-size: 20px; }
-  .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 50%; }
   .account-text { display: none; }
   body[data-role="CONSUMER"] .main-nav { display: none; }
   body[data-role="CONSUMER"] main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
